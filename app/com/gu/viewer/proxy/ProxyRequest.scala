@@ -37,6 +37,4 @@ object PreviewProxyRequest {
     PreviewProxyRequest("/oauth2callback", request, None)
 }
 
-case object UnknownProxyRequest extends ProxyRequest {
-  val isSecure = false
-}
+case object UnknownProxyRequest extends ProxyRequest
