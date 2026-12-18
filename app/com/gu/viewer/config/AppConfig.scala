@@ -12,9 +12,6 @@ class AppConfig(tags: AwsInstanceTags, config: Configuration) {
 
   lazy val app: String = tags.readTag("App").getOrElse("viewer")
   lazy val stage: String = tags.readTag("Stage").getOrElse("DEV")
-  lazy val stack: String = tags.readTag("Stack").getOrElse("flexible")
-
-  val logstashKinesisStream = config.getOptional[String]("aws.kinesis.logging.streamName")
 
   val previewHost = getConfigString(s"previewHost.$stage")
   val liveHost = getConfigString(s"liveHost.$stage")
@@ -24,9 +21,6 @@ class AppConfig(tags: AwsInstanceTags, config: Configuration) {
   val contentApiKey: Option[String] = config.getOptional[String](s"contentApiKey.$stage").map(_.trim).filter(_.nonEmpty)
   val previewContentApiUrl: Option[String] = config.getOptional[String](s"previewContentApiUrl.$stage").map(_.trim).filter(_.nonEmpty)
   val previewContentApiRole: Option[String] = config.getOptional[String](s"previewContentApiRole.$stage").map(_.trim).filter(_.nonEmpty)
-
-  val pandaBucket = "pan-domain-auth-settings"
-  val pandaSettingsFileKey = s"$pandaDomain.settings"
 
   def pandaDomain = {
     if (stage == "PROD") {
